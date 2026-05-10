@@ -1,0 +1,26 @@
+Se aparecer a mensagem:
+"Python nao foi encontrado; executar sem argumentos para instalar a partir da Microsoft Store..."
+
+Isso significa que o Windows nao encontrou o Python instalado corretamente.
+
+Como corrigir:
+1. Baixe e instale o Python em python.org.
+2. Na primeira tela da instalacao, marque: Add python.exe to PATH.
+3. Depois de instalar, feche e abra o Prompt de Comando novamente.
+4. Digite:
+   python --version
+   pip --version
+
+Se ainda aparecer a Microsoft Store:
+1. Abra as Definicoes do Windows.
+2. Va em Aplicacoes.
+3. Entre em Definicoes avancadas da aplicacao.
+4. Entre em Aliases de execucao de aplicacoes.
+5. Desative python.exe e python3.exe.
+6. Feche e abra o Prompt de Comando novamente.
+
+Para gerar o executavel:
+1. Entre na pasta do projeto extraida.
+2. Clique duas vezes em gerar_exe_windows.bat.
+3. O executavel sera criado em:
+   dist\Controle Financeiro 2026\Controle Financeiro 2026.exe
