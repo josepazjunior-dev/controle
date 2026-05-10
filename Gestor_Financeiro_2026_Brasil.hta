@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="IE=edge">
+<title>Gestor Financeiro 2026 - Brasil</title>
+<HTA:APPLICATION
+  ID="GestorFinanceiro2026Brasil"
+  APPLICATIONNAME="Gestor Financeiro 2026 Brasil"
+  BORDER="thin"
+  CAPTION="yes"
+  SHOWINTASKBAR="yes"
+  SINGLEINSTANCE="yes"
+  SYSMENU="yes"
+  WINDOWSTATE="normal"
+  SCROLL="yes"
+/>
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif;background:#eef3fb;color:#172033;}
+body{min-width:980px;}
+button,input,select,textarea{font-family:Segoe UI,Arial,sans-serif;}
+.app{padding:22px;}
+.hero{background:linear-gradient(135deg,#0d47a1 0%,#1565c0 48%,#00a884 100%);border-radius:24px;padding:26px 30px;color:#fff;box-shadow:0 16px 40px rgba(21,101,192,.25);position:relative;overflow:hidden;}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.13);}
+.hero h1{margin:0 0 8px 0;font-size:30px;letter-spacing:-.5px;}
+.hero p{margin:0;opacity:.95;font-size:15px;line-height:1.45;max-width:780px;}
+.hero-actions{position:absolute;right:28px;bottom:24px;z-index:2;}
+.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:700;cursor:pointer;background:#fff;color:#12305f;box-shadow:0 8px 22px rgba(0,0,0,.12);}
+.btn:hover{filter:brightness(.97);}
+.btn-primary{background:#00a884;color:#fff;}
+.btn-blue{background:#1565c0;color:#fff;}
+.btn-red{background:#d93025;color:#fff;}
+.btn-dark{background:#172033;color:#fff;}
+.btn-light{background:#f4f7fb;color:#20314d;box-shadow:none;border:1px solid #d9e2ef;}
+.btn-small{padding:7px 9px;border-radius:9px;font-size:12px;margin:2px;}
+.btn-wide{width:100%;}
+.toolbar{margin:18px 0;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;gap:12px;}
+.toolbar .spacer{-ms-flex:1;flex:1;}
+.pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #d9e2ef;color:#41536f;font-size:13px;margin-right:8px;}
+.grid{display:-ms-grid;display:grid;grid-template-columns:1.05fr .95fr;gap:18px;}
+.grid-3{display:-ms-grid;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.cards{display:-ms-grid;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0;}
+.card{background:#fff;border-radius:20px;padding:18px;border:1px solid #e1e8f3;box-shadow:0 10px 26px rgba(28,54,93,.08);}
+.card h2{margin:0 0 12px 0;font-size:18px;color:#172033;}
+.card h3{margin:0 0 8px 0;font-size:13px;color:#6a7890;text-transform:uppercase;letter-spacing:.5px;}
+.kpi-value{font-size:24px;font-weight:800;letter-spacing:-.5px;white-space:nowrap;}
+.kpi-note{font-size:12px;color:#7d8aa0;margin-top:6px;}
+.green{color:#00875a;}.red{color:#c5221f;}.blue{color:#1565c0;}.orange{color:#b06000;}.dark{color:#172033;}
+.panel-title{display:-ms-flexbox;display:flex;align-items:center;margin-bottom:14px;}
+.panel-title h2{-ms-flex:1;flex:1;margin:0;font-size:19px;}
+.panel-title span{font-size:13px;color:#6a7890;}
+.form-row{display:-ms-grid;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-row-3{display:-ms-grid;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+label{display:block;font-size:12px;text-transform:uppercase;color:#6a7890;font-weight:800;margin-bottom:6px;letter-spacing:.4px;}
+input,select,textarea{width:100%;border:1px solid #d9e2ef;border-radius:12px;padding:11px;background:#fbfdff;color:#172033;font-size:14px;outline:none;}
+textarea{resize:vertical;min-height:72px;}
+input:focus,select:focus,textarea:focus{border-color:#1565c0;box-shadow:0 0 0 3px rgba(21,101,192,.12);}
+.type-switch{display:-ms-flexbox;display:flex;gap:8px;margin-bottom:12px;}
+.type-switch button{-ms-flex:1;flex:1;border:1px solid #d9e2ef;background:#f6f9fd;color:#41536f;border-radius:14px;padding:12px;font-weight:800;cursor:pointer;}
+.type-switch button.activeEntrada{background:#e8f7ef;color:#00875a;border-color:#a7dfbf;}
+.type-switch button.activeSaida{background:#fdeceb;color:#c5221f;border-color:#f4b8b3;}
+.table-wrap{overflow:auto;border:1px solid #e1e8f3;border-radius:16px;}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;}
+th{background:#f5f8fc;text-align:left;color:#596a83;padding:11px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #e1e8f3;white-space:nowrap;}
+td{padding:10px 11px;border-bottom:1px solid #eef3fb;vertical-align:middle;}
+tr:hover td{background:#fbfdff;}
+.badge{display:inline-block;border-radius:999px;padding:5px 8px;font-size:12px;font-weight:800;white-space:nowrap;}
+.badge-in{background:#e8f7ef;color:#00875a;}.badge-out{background:#fdeceb;color:#c5221f;}.badge-pending{background:#fff3cd;color:#8a5a00;}.badge-paid{background:#e8f7ef;color:#00875a;}
+.filters{display:-ms-grid;display:grid;grid-template-columns:1fr 1fr 1fr 2fr auto;gap:10px;margin-bottom:12px;align-items:end;}
+.calendar-head{display:-ms-flexbox;display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.calendar-head h2{margin:0;-ms-flex:1;flex:1;font-size:19px;}
+.calendar-grid{display:-ms-grid;display:grid;grid-template-columns:repeat(7,1fr);gap:7px;}
+.day-name{text-align:center;color:#6a7890;font-size:12px;font-weight:800;padding:4px;}
+.day{min-height:72px;background:#f8fbff;border:1px solid #e1e8f3;border-radius:14px;padding:7px;cursor:pointer;position:relative;}
+.day:hover{border-color:#1565c0;background:#fff;}
+.day.empty{background:transparent;border:0;cursor:default;}
+.day-number{font-size:13px;font-weight:800;color:#172033;}
+.day-total{font-size:11px;margin-top:7px;line-height:1.35;color:#6a7890;}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;}.dot-in{background:#00a884;}.dot-out{background:#d93025;}
+.category-list{display:-ms-flexbox;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.category-chip{border:1px solid #d9e2ef;background:#fff;border-radius:999px;padding:8px 10px;font-size:13px;color:#41536f;}
+.category-chip b{color:#172033;}
+.mini-grid{display:-ms-grid;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.report-box{background:#f8fbff;border:1px dashed #cbd7e8;border-radius:16px;padding:14px;color:#41536f;font-size:13px;line-height:1.5;}
+.footer{margin-top:18px;color:#77869c;font-size:12px;text-align:center;}
+.status-line{margin-top:12px;color:#6a7890;font-size:12px;}
+.hidden{display:none;}
+@media print{.hero-actions,.toolbar,.no-print,.btn,.filters,.type-switch,.footer{display:none!important;}body{background:#fff;}.card,.hero{box-shadow:none;border:1px solid #ddd}.app{padding:0}.hero{color:#111;background:#fff}.cards{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script language="javascript" type="text/javascript">
+var APP_YEAR = 2026;
+var DATA_FILE = "";
+var state = null;
+var editId = "";
+var selectedType = "saida";
+var selectedDayFilter = "";
+var monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var weekNames = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+
+function init(){
+  prepareDataFilePath();
+  state = loadData();
+  if(!state){ state = defaultState(); saveData(false); }
+  normalizeState();
+  fillMonthSelects();
+  setDefaultForm();
+  renderAll();
+}
+
+function prepareDataFilePath(){
+  try{
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var p = unescape(location.pathname);
+    if(p.charAt(0)=="/" && p.charAt(2)==":") p = p.substring(1);
+    p = p.replace(/\//g,"\\");
+    var folder = fso.GetParentFolderName(p);
+    DATA_FILE = folder + "\\dados_financeiro_2026.json";
+  }catch(e){
+    DATA_FILE = "dados_financeiro_2026.json";
+  }
+}
+
+function loadData(){
+  try{
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    if(!fso.FileExists(DATA_FILE)) return null;
+    var file;
+    try{ file = fso.OpenTextFile(DATA_FILE, 1, false, -1); }
+    catch(e1){ file = fso.OpenTextFile(DATA_FILE, 1, false); }
+    var txt = file.ReadAll();
+    file.Close();
+    if(!txt || txt.replace(/\s/g,"")=="") return null;
+    return JSON.parse(txt);
+  }catch(e){
+    alert("Não consegui ler o arquivo de dados. Vou iniciar uma base nova. Detalhe: " + e.message);
+    return null;
+  }
+}
+
+function saveData(showAlert){
+  try{
+    state.meta.updatedAt = new Date().toISOString ? new Date().toISOString() : (new Date()).toString();
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var file = fso.CreateTextFile(DATA_FILE, true, true);
+    file.Write(JSON.stringify(state, null, 2));
+    file.Close();
+    if(showAlert) alert("Dados salvos com sucesso em:\n" + DATA_FILE);
+    updateStatus();
+    return true;
+  }catch(e){
+    alert("Erro ao salvar os dados. Execute o sistema numa pasta com permissão de escrita. Detalhe: " + e.message);
+    return false;
+  }
+}
+
+function defaultState(){
+  return {
+    meta:{app:"Gestor Financeiro 2026 Brasil",version:"2.0",createdAt:(new Date()).toString(),updatedAt:""},
+    categories:[
+      {id:"cat_salario",name:"Salário",type:"entrada"},
+      {id:"cat_renda_extra",name:"Renda extra",type:"entrada"},
+      {id:"cat_freelance",name:"Freelance",type:"entrada"},
+      {id:"cat_pix_recebido",name:"Pix recebido",type:"entrada"},
+      {id:"cat_vendas",name:"Vendas",type:"entrada"},
+      {id:"cat_reembolso",name:"Reembolso",type:"entrada"},
+      {id:"cat_beneficios",name:"Benefícios",type:"entrada"},
+      {id:"cat_13",name:"13º salário",type:"entrada"},
+      {id:"cat_ferias",name:"Férias",type:"entrada"},
+      {id:"cat_outros_receb",name:"Outros recebimentos",type:"entrada"},
+      {id:"cat_supermercado",name:"Supermercado",type:"saida"},
+      {id:"cat_aluguel",name:"Aluguel / Condomínio",type:"saida"},
+      {id:"cat_luz",name:"Luz",type:"saida"},
+      {id:"cat_agua",name:"Água",type:"saida"},
+      {id:"cat_gas",name:"Gás",type:"saida"},
+      {id:"cat_internet",name:"Internet / Telefone",type:"saida"},
+      {id:"cat_farmacia",name:"Farmácia",type:"saida"},
+      {id:"cat_saude",name:"Saúde / Consulta",type:"saida"},
+      {id:"cat_transporte",name:"Transporte / Uber / Combustível",type:"saida"},
+      {id:"cat_escola",name:"Colégio das crianças",type:"saida"},
+      {id:"cat_material",name:"Material escolar",type:"saida"},
+      {id:"cat_roupa",name:"Roupa / Calçado",type:"saida"},
+      {id:"cat_cartao",name:"Cartão de crédito",type:"saida"},
+      {id:"cat_emprestimo",name:"Empréstimos / Financiamento",type:"saida"},
+      {id:"cat_lazer",name:"Lazer",type:"saida"},
+      {id:"cat_lanches",name:"Restaurantes / Lanches",type:"saida"},
+      {id:"cat_beleza",name:"Beleza / Barbearia",type:"saida"},
+      {id:"cat_pets",name:"Pets",type:"saida"},
+      {id:"cat_ecommerce",name:"Mercado Livre / Shopee",type:"saida"},
+      {id:"cat_casa",name:"Casa / Manutenção",type:"saida"},
+      {id:"cat_doacoes",name:"Dízimo / Doações",type:"saida"},
+      {id:"cat_impostos",name:"Impostos / Taxas",type:"saida"},
+      {id:"cat_outros_gastos",name:"Outros gastos",type:"saida"}
+    ],
+    transactions:[]
+  };
+}
+
+function normalizeState(){
+  if(!state.meta) state.meta = {};
+  if(!state.categories) state.categories = [];
+  if(!state.transactions) state.transactions = [];
+  var defaults = defaultState().categories;
+  for(var i=0;i<defaults.length;i++){
+    if(!categoryById(defaults[i].id)) state.categories.push(defaults[i]);
+  }
+}
+
+function categoryById(id){
+  for(var i=0;i<state.categories.length;i++) if(state.categories[i].id==id) return state.categories[i];
+  return null;
+}
+function categoryName(id){ var c = categoryById(id); return c ? c.name : "Sem categoria"; }
+
+function fillMonthSelects(){
+  var ids = ["dashMonth","filterMonth","calendarMonth"];
+  for(var j=0;j<ids.length;j++){
+    var el = document.getElementById(ids[j]);
+    if(!el) continue;
+    el.innerHTML = "";
+    if(ids[j] != "calendarMonth") el.options[el.options.length] = new Option("Ano inteiro", "all");
+    for(var i=0;i<12;i++) el.options[el.options.length] = new Option(monthNames[i] + " 2026", String(i+1));
+  }
+  var now = new Date();
+  var defaultMonth = now.getFullYear()==APP_YEAR ? String(now.getMonth()+1) : "1";
+  document.getElementById("dashMonth").value = defaultMonth;
+  document.getElementById("calendarMonth").value = defaultMonth;
+  document.getElementById("filterMonth").value = "all";
+}
+
+function setDefaultForm(){
+  var now = new Date();
+  var d = now.getFullYear()==APP_YEAR ? dateIso(APP_YEAR, now.getMonth()+1, now.getDate()) : "2026-01-01";
+  document.getElementById("txDate").value = d;
+  setTxType("saida");
+  document.getElementById("txStatus").value = "a_pagar";
+}
+
+function renderAll(){
+  renderDashboard();
+  renderFormCategories();
+  renderTransactions();
+  renderCalendar();
+  renderCategoryChips();
+  renderReports();
+  updateStatus();
+}
+
+function updateStatus(){
+  var s = document.getElementById("statusLine");
+  if(s) s.innerHTML = "Arquivo de dados: <b>" + escapeHtml(DATA_FILE) + "</b>";
+}
+
+function setTxType(type){
+  selectedType = type;
+  document.getElementById("btnTypeEntrada").className = type=="entrada" ? "activeEntrada" : "";
+  document.getElementById("btnTypeSaida").className = type=="saida" ? "activeSaida" : "";
+  var st = document.getElementById("txStatus");
+  st.innerHTML = "";
+  if(type=="entrada"){
+    st.options[0] = new Option("Recebido", "recebido");
+    st.options[1] = new Option("A receber", "a_receber");
+    document.getElementById("statusHelp").innerHTML = "Use <b>A receber</b> para salário, Pix ou venda que ainda não caiu.";
+  }else{
+    st.options[0] = new Option("Pago", "pago");
+    st.options[1] = new Option("A pagar", "a_pagar");
+    document.getElementById("statusHelp").innerHTML = "Use <b>A pagar</b> para despesa futura. Depois clique em Pagar.";
+  }
+  renderFormCategories();
+}
+
+function renderFormCategories(){
+  var sel = document.getElementById("txCategory");
+  if(!sel) return;
+  var old = sel.value;
+  sel.innerHTML = "";
+  for(var i=0;i<state.categories.length;i++){
+    var c = state.categories[i];
+    if(c.type == selectedType){ sel.options[sel.options.length] = new Option(c.name, c.id); }
+  }
+  if(old) sel.value = old;
+}
+
+function saveTransaction(){
+  var d = document.getElementById("txDate").value;
+  var desc = trim(document.getElementById("txDesc").value);
+  var amount = parseMoney(document.getElementById("txAmount").value);
+  var cat = document.getElementById("txCategory").value;
+  var status = document.getElementById("txStatus").value;
+  var notes = trim(document.getElementById("txNotes").value);
+  if(!isDate2026(d)){ alert("Escolha uma data dentro do ano de 2026."); return; }
+  if(!desc){ alert("Informe uma descrição para o lançamento."); return; }
+  if(!amount || amount <= 0){ alert("Informe um valor maior que zero."); return; }
+  if(!cat){ alert("Escolha uma categoria."); return; }
+
+  if(editId){
+    for(var i=0;i<state.transactions.length;i++){
+      if(state.transactions[i].id == editId){
+        state.transactions[i] = {id:editId,date:d,type:selectedType,category:cat,description:desc,amount:amount,status:status,notes:notes,createdAt:state.transactions[i].createdAt||nowString(),updatedAt:nowString()};
+        break;
+      }
+    }
+  }else{
+    state.transactions.push({id:"tx_" + (new Date()).getTime(),date:d,type:selectedType,category:cat,description:desc,amount:amount,status:status,notes:notes,createdAt:nowString(),updatedAt:""});
+  }
+  saveData(false);
+  clearForm(false);
+  renderAll();
+}
+
+function clearForm(keepType){
+  editId = "";
+  document.getElementById("formTitle").innerHTML = "Novo lançamento";
+  if(!keepType) setTxType("saida");
+  document.getElementById("txDesc").value = "";
+  document.getElementById("txAmount").value = "";
+  document.getElementById("txNotes").value = "";
+  if(selectedType=="saida") document.getElementById("txStatus").value = "a_pagar";
+  else document.getElementById("txStatus").value = "recebido";
+}
+
+function newEntrada(){ setTxType("entrada"); clearForm(true); document.getElementById("txStatus").value = "recebido"; focusForm(); }
+function newSaida(){ setTxType("saida"); clearForm(true); document.getElementById("txStatus").value = "a_pagar"; focusForm(); }
+function focusForm(){ try{ document.getElementById("txDesc").focus(); window.scrollTo(0,420); }catch(e){} }
+
+function editTransaction(id){
+  var t = findTx(id); if(!t) return;
+  editId = id;
+  document.getElementById("formTitle").innerHTML = "Editar lançamento";
+  setTxType(t.type);
+  document.getElementById("txDate").value = t.date;
+  document.getElementById("txCategory").value = t.category;
+  document.getElementById("txDesc").value = t.description;
+  document.getElementById("txAmount").value = formatNumberBR(t.amount);
+  document.getElementById("txStatus").value = t.status;
+  document.getElementById("txNotes").value = t.notes || "";
+  focusForm();
+}
+
+function deleteTransaction(id){
+  var t = findTx(id); if(!t) return;
+  if(!confirm("Excluir este lançamento?\n\n" + t.description + " - " + formatBRL(t.amount))) return;
+  var arr = [];
+  for(var i=0;i<state.transactions.length;i++) if(state.transactions[i].id != id) arr.push(state.transactions[i]);
+  state.transactions = arr;
+  saveData(false);
+  renderAll();
+}
+
+function toggleStatus(id){
+  var t = findTx(id); if(!t) return;
+  if(t.type=="saida") t.status = t.status=="pago" ? "a_pagar" : "pago";
+  else t.status = t.status=="recebido" ? "a_receber" : "recebido";
+  t.updatedAt = nowString();
+  saveData(false);
+  renderAll();
+}
+
+function findTx(id){
+  for(var i=0;i<state.transactions.length;i++) if(state.transactions[i].id==id) return state.transactions[i];
+  return null;
+}
+
+function renderDashboard(){
+  var month = document.getElementById("dashMonth").value;
+  var sums = calcSums(month);
+  document.getElementById("kpiRecebido").innerHTML = formatBRL(sums.recebido);
+  document.getElementById("kpiPago").innerHTML = formatBRL(sums.pago);
+  document.getElementById("kpiSaldo").innerHTML = formatBRL(sums.saldoAtual);
+  document.getElementById("kpiAPagar").innerHTML = formatBRL(sums.aPagar);
+  document.getElementById("kpiPrevisto").innerHTML = formatBRL(sums.saldoPrevisto);
+  document.getElementById("kpiSaldo").className = sums.saldoAtual >= 0 ? "kpi-value green" : "kpi-value red";
+  document.getElementById("kpiPrevisto").className = sums.saldoPrevisto >= 0 ? "kpi-value blue" : "kpi-value red";
+  var label = month=="all" ? "Ano inteiro de 2026" : monthNames[Number(month)-1] + " de 2026";
+  document.getElementById("dashLabel").innerHTML = label;
+}
+
+function calcSums(month){
+  var s = {recebido:0,aReceber:0,pago:0,aPagar:0,saldoAtual:0,saldoPrevisto:0,entradasTotal:0,saidasTotal:0};
+  for(var i=0;i<state.transactions.length;i++){
+    var t = state.transactions[i];
+    if(month != "all" && monthOfDate(t.date) != Number(month)) continue;
+    var v = Number(t.amount)||0;
+    if(t.type=="entrada"){
+      if(t.status=="recebido") s.recebido += v; else s.aReceber += v;
+    }else{
+      if(t.status=="pago") s.pago += v; else s.aPagar += v;
+    }
+  }
+  s.entradasTotal = s.recebido + s.aReceber;
+  s.saidasTotal = s.pago + s.aPagar;
+  s.saldoAtual = s.recebido - s.pago;
+  s.saldoPrevisto = (s.recebido + s.aReceber) - (s.pago + s.aPagar);
+  return s;
+}
+
+function renderTransactions(){
+  var month = document.getElementById("filterMonth").value;
+  var type = document.getElementById("filterType").value;
+  var status = document.getElementById("filterStatus").value;
+  var q = trim(document.getElementById("filterSearch").value).toLowerCase();
+  var rows = [];
+  var txs = state.transactions.slice(0);
+  txs.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  for(var i=0;i<txs.length;i++){
+    var t = txs[i];
+    if(month != "all" && monthOfDate(t.date) != Number(month)) continue;
+    if(type != "all" && t.type != type) continue;
+    if(status != "all" && t.status != status) continue;
+    if(selectedDayFilter && t.date != selectedDayFilter) continue;
+    if(q){
+      var text = (t.description + " " + categoryName(t.category) + " " + (t.notes||"")).toLowerCase();
+      if(text.indexOf(q) < 0) continue;
+    }
+    rows.push(t);
+  }
+  var html = "";
+  if(rows.length==0){
+    html = '<tr><td colspan="7" style="text-align:center;color:#7d8aa0;padding:26px">Nenhum lançamento encontrado.</td></tr>';
+  }else{
+    for(var r=0;r<rows.length;r++){
+      var t = rows[r];
+      var typeBadge = t.type=="entrada" ? '<span class="badge badge-in">Entrada</span>' : '<span class="badge badge-out">Saída</span>';
+      var statusBadge = statusHtml(t);
+      var actionLabel = t.type=="saida" ? (t.status=="pago" ? "Desfazer" : "Pagar") : (t.status=="recebido" ? "Desfazer" : "Receber");
+      html += '<tr>' +
+        '<td><b>' + formatDateBR(t.date) + '</b></td>' +
+        '<td>' + typeBadge + '</td>' +
+        '<td>' + escapeHtml(categoryName(t.category)) + '</td>' +
+        '<td><b>' + escapeHtml(t.description) + '</b>' + (t.notes?'<div style="color:#7d8aa0;font-size:12px;margin-top:3px">'+escapeHtml(t.notes)+'</div>':'') + '</td>' +
+        '<td style="white-space:nowrap"><b class="' + (t.type=="entrada"?'green':'red') + '">' + formatBRL(t.amount) + '</b></td>' +
+        '<td>' + statusBadge + '</td>' +
+        '<td style="white-space:nowrap"><button class="btn btn-small btn-light" onclick="toggleStatus(\'' + t.id + '\')">' + actionLabel + '</button><button class="btn btn-small btn-light" onclick="editTransaction(\'' + t.id + '\')">Editar</button><button class="btn btn-small btn-red" onclick="deleteTransaction(\'' + t.id + '\')">Excluir</button></td>' +
+      '</tr>';
+    }
+  }
+  document.getElementById("txBody").innerHTML = html;
+  document.getElementById("resultCount").innerHTML = rows.length + " lançamento(s)" + (selectedDayFilter ? " em " + formatDateBR(selectedDayFilter) : "");
+}
+
+function statusHtml(t){
+  if(t.status=="pago") return '<span class="badge badge-paid">Pago</span>';
+  if(t.status=="a_pagar") return '<span class="badge badge-pending">A pagar</span>';
+  if(t.status=="recebido") return '<span class="badge badge-paid">Recebido</span>';
+  return '<span class="badge badge-pending">A receber</span>';
+}
+
+function clearDayFilter(){ selectedDayFilter = ""; renderTransactions(); renderCalendar(); }
+
+function renderCalendar(){
+  var m = Number(document.getElementById("calendarMonth").value);
+  var first = new Date(APP_YEAR, m-1, 1);
+  var firstDay = first.getDay();
+  var totalDays = new Date(APP_YEAR, m, 0).getDate();
+  document.getElementById("calendarTitle").innerHTML = monthNames[m-1] + " de 2026";
+  var html = "";
+  for(var w=0;w<7;w++) html += '<div class="day-name">' + weekNames[w] + '</div>';
+  for(var e=0;e<firstDay;e++) html += '<div class="day empty"></div>';
+  for(var d=1;d<=totalDays;d++){
+    var iso = dateIso(APP_YEAR,m,d);
+    var sums = sumsByDate(iso);
+    var info = "";
+    if(sums.in>0) info += '<span class="dot dot-in"></span>' + formatBRLShort(sums.in) + '<br>';
+    if(sums.out>0) info += '<span class="dot dot-out"></span>' + formatBRLShort(sums.out);
+    var style = selectedDayFilter==iso ? ' style="border-color:#1565c0;background:#eef6ff"' : '';
+    html += '<div class="day" onclick="selectCalendarDay(\'' + iso + '\')"' + style + '><div class="day-number">' + d + '</div><div class="day-total">' + info + '</div></div>';
+  }
+  document.getElementById("calendarGrid").innerHTML = html;
+}
+
+function selectCalendarDay(iso){
+  selectedDayFilter = iso;
+  document.getElementById("txDate").value = iso;
+  document.getElementById("filterMonth").value = String(monthOfDate(iso));
+  renderTransactions();
+  renderCalendar();
+}
+
+function sumsByDate(iso){
+  var s = {in:0,out:0};
+  for(var i=0;i<state.transactions.length;i++){
+    var t=state.transactions[i];
+    if(t.date != iso) continue;
+    if(t.type=="entrada") s.in += Number(t.amount)||0; else s.out += Number(t.amount)||0;
+  }
+  return s;
+}
+
+function addCategory(){
+  var name = trim(document.getElementById("catName").value);
+  var type = document.getElementById("catType").value;
+  if(!name){ alert("Digite o nome da categoria."); return; }
+  var id = "cat_" + normalizeId(name) + "_" + (new Date()).getTime();
+  state.categories.push({id:id,name:name,type:type});
+  document.getElementById("catName").value = "";
+  saveData(false);
+  renderAll();
+}
+
+function removeCategory(id){
+  for(var i=0;i<state.transactions.length;i++){
+    if(state.transactions[i].category == id){ alert("Esta categoria já tem lançamentos. Para proteger seus dados, não vou excluir."); return; }
+  }
+  if(!confirm("Excluir esta categoria?")) return;
+  var arr = [];
+  for(var j=0;j<state.categories.length;j++) if(state.categories[j].id != id) arr.push(state.categories[j]);
+  state.categories = arr;
+  saveData(false);
+  renderAll();
+}
+
+function renderCategoryChips(){
+  var htmlIn = "", htmlOut = "";
+  for(var i=0;i<state.categories.length;i++){
+    var c = state.categories[i];
+    var chip = '<span class="category-chip"><b>' + escapeHtml(c.name) + '</b> <button class="btn btn-small btn-light no-print" onclick="removeCategory(\''+c.id+'\')">x</button></span>';
+    if(c.type=="entrada") htmlIn += chip; else htmlOut += chip;
+  }
+  document.getElementById("catEntradaList").innerHTML = htmlIn;
+  document.getElementById("catSaidaList").innerHTML = htmlOut;
+}
+
+function renderReports(){
+  var html = '<table><thead><tr><th>Mês</th><th>Recebido</th><th>A receber</th><th>Pago</th><th>A pagar</th><th>Saldo atual</th><th>Saldo previsto</th></tr></thead><tbody>';
+  for(var i=1;i<=12;i++){
+    var s = calcSums(String(i));
+    html += '<tr><td><b>' + monthNames[i-1] + '</b></td><td class="green">' + formatBRL(s.recebido) + '</td><td class="blue">' + formatBRL(s.aReceber) + '</td><td class="red">' + formatBRL(s.pago) + '</td><td class="orange">' + formatBRL(s.aPagar) + '</td><td><b class="' + (s.saldoAtual>=0?'green':'red') + '">' + formatBRL(s.saldoAtual) + '</b></td><td><b class="' + (s.saldoPrevisto>=0?'blue':'red') + '">' + formatBRL(s.saldoPrevisto) + '</b></td></tr>';
+  }
+  html += '</tbody></table>';
+  document.getElementById("monthlyReport").innerHTML = html;
+}
+
+function exportCSV(){
+  try{
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var folder = fso.GetParentFolderName(DATA_FILE);
+    var path = folder + "\\exportacao_financeiro_2026_" + timestampFile() + ".csv";
+    var file = fso.CreateTextFile(path, true, true);
+    file.WriteLine("Data;Tipo;Categoria;Descrição;Valor;Status;Observações");
+    var txs = state.transactions.slice(0);
+    txs.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    for(var i=0;i<txs.length;i++){
+      var t = txs[i];
+      file.WriteLine(formatDateBR(t.date) + ";" + labelType(t.type) + ";" + csv(categoryName(t.category)) + ";" + csv(t.description) + ";" + formatNumberBR(t.amount) + ";" + labelStatus(t.status) + ";" + csv(t.notes||""));
+    }
+    file.Close();
+    alert("Exportação criada com sucesso:\n" + path + "\n\nPode abrir este arquivo no Excel.");
+  }catch(e){ alert("Erro ao exportar CSV: " + e.message); }
+}
+
+function exportBackup(){
+  try{
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var folder = fso.GetParentFolderName(DATA_FILE);
+    var path = folder + "\\backup_financeiro_2026_" + timestampFile() + ".json";
+    var file = fso.CreateTextFile(path, true, true);
+    file.Write(JSON.stringify(state, null, 2));
+    file.Close();
+    alert("Backup criado com sucesso:\n" + path);
+  }catch(e){ alert("Erro ao criar backup: " + e.message); }
+}
+
+function importBackup(){
+  var path = prompt("Cole o caminho completo do arquivo .json de backup:", "C:\\caminho\\backup_financeiro_2026.json");
+  if(!path) return;
+  try{
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    if(!fso.FileExists(path)){ alert("Arquivo não encontrado."); return; }
+    var file;
+    try{ file = fso.OpenTextFile(path,1,false,-1); }catch(e1){ file = fso.OpenTextFile(path,1,false); }
+    var txt = file.ReadAll(); file.Close();
+    var data = JSON.parse(txt);
+    if(!data.transactions || !data.categories){ alert("Este arquivo não parece ser um backup válido do sistema."); return; }
+    if(!confirm("Importar este backup e substituir os dados atuais?")) return;
+    state = data;
+    normalizeState();
+    saveData(false);
+    renderAll();
+    alert("Backup importado com sucesso.");
+  }catch(e){ alert("Erro ao importar backup: " + e.message); }
+}
+
+function printPage(){ window.print(); }
+
+function labelType(t){ return t=="entrada" ? "Entrada" : "Saída"; }
+function labelStatus(s){ if(s=="pago") return "Pago"; if(s=="a_pagar") return "A pagar"; if(s=="recebido") return "Recebido"; return "A receber"; }
+function csv(v){ v = String(v||""); return '"' + v.replace(/"/g,'""') + '"'; }
+function timestampFile(){ var d=new Date(); return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"_"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds()); }
+function nowString(){ return (new Date()).toString(); }
+function trim(s){ return String(s||"").replace(/^\s+|\s+$/g,""); }
+function normalizeId(s){ return String(s).toLowerCase().replace(/[áàãâä]/g,"a").replace(/[éèêë]/g,"e").replace(/[íìîï]/g,"i").replace(/[óòõôö]/g,"o").replace(/[úùûü]/g,"u").replace(/[ç]/g,"c").replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,""); }
+function escapeHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pad(n){ return n<10 ? "0"+n : String(n); }
+function dateIso(y,m,d){ return y + "-" + pad(m) + "-" + pad(d); }
+function isDate2026(s){ return /^2026-\d{2}-\d{2}$/.test(s); }
+function monthOfDate(s){ return Number(String(s).substr(5,2)); }
+function formatDateBR(s){ if(!s) return ""; return s.substr(8,2) + "/" + s.substr(5,2) + "/" + s.substr(0,4); }
+function parseMoney(v){
+  v = String(v||"").replace(/R\$/g,"").replace(/\s/g,"");
+  if(v.indexOf(",") >= 0){ v = v.replace(/\./g,"").replace(",","."); }
+  var n = parseFloat(v);
+  if(isNaN(n)) return 0;
+  return Math.round(n*100)/100;
+}
+function formatNumberBR(n){
+  n = Math.round((Number(n)||0)*100)/100;
+  var parts = n.toFixed(2).split(".");
+  var intp = parts[0];
+  var rgx = /(\d+)(\d{3})/;
+  while(rgx.test(intp)) intp = intp.replace(rgx, "$1.$2");
+  return intp + "," + parts[1];
+}
+function formatBRL(n){
+  n = Number(n)||0;
+  var sign = n < 0 ? "-" : "";
+  n = Math.abs(n);
+  return sign + "R$ " + formatNumberBR(n);
+}
+function formatBRLShort(n){
+  n = Number(n)||0;
+  if(n >= 1000000) return "R$ " + formatNumberBR(n/1000000).replace(",00","") + " mi";
+  if(n >= 1000) return "R$ " + formatNumberBR(n/1000).replace(",00","") + " mil";
+  return "R$ " + formatNumberBR(n).replace(",00","");
+}
+</script>
+</head>
+<body onload="init()">
+<div class="app">
+  <div class="hero">
+    <h1>Gestor Financeiro 2026 Brasil</h1>
+    <p>Dashboard simples para controlar entradas, saídas, contas pagas, contas a pagar e valores a receber durante todo o ano de 2026. Pensado para famílias brasileiras, MEIs, autônomos e pessoas que querem organizar o dinheiro sem complicação.</p>
+    <div class="hero-actions no-print">
+      <button class="btn btn-primary" onclick="newEntrada()">+ Entrada</button>
+      <button class="btn" onclick="newSaida()">+ Despesa</button>
+    </div>
+  </div>
+
+  <div class="toolbar no-print">
+    <span class="pill">Moeda: <b>Real brasileiro (R$)</b></span>
+    <span class="pill">Ano: <b>2026</b></span>
+    <span class="spacer"></span>
+    <label style="margin:0 6px 0 0;text-transform:none;font-size:13px;letter-spacing:0">Ver dashboard:</label>
+    <select id="dashMonth" onchange="renderDashboard();renderReports();" style="width:190px"></select>
+    <button class="btn btn-light" onclick="saveData(true)">Salvar agora</button>
+    <button class="btn btn-light" onclick="exportCSV()">Exportar Excel/CSV</button>
+    <button class="btn btn-light" onclick="exportBackup()">Backup</button>
+    <button class="btn btn-light" onclick="importBackup()">Importar</button>
+    <button class="btn btn-dark" onclick="printPage()">Imprimir/PDF</button>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>Recebido</h3><div id="kpiRecebido" class="kpi-value green">R$ 0,00</div><div class="kpi-note" id="dashLabel">Mês</div></div>
+    <div class="card"><h3>Pago</h3><div id="kpiPago" class="kpi-value red">R$ 0,00</div><div class="kpi-note">Despesas confirmadas</div></div>
+    <div class="card"><h3>Saldo atual</h3><div id="kpiSaldo" class="kpi-value dark">R$ 0,00</div><div class="kpi-note">Recebido - pago</div></div>
+    <div class="card"><h3>A pagar</h3><div id="kpiAPagar" class="kpi-value orange">R$ 0,00</div><div class="kpi-note">Contas pendentes</div></div>
+    <div class="card"><h3>Saldo previsto</h3><div id="kpiPrevisto" class="kpi-value blue">R$ 0,00</div><div class="kpi-note">Inclui pendências</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="formCard">
+      <div class="panel-title"><h2 id="formTitle">Novo lançamento</h2><span>Cadastro rápido</span></div>
+      <div class="type-switch no-print">
+        <button id="btnTypeEntrada" onclick="setTxType('entrada')">Entrada / Recebimento</button>
+        <button id="btnTypeSaida" onclick="setTxType('saida')">Saída / Despesa</button>
+      </div>
+      <div class="form-row-3">
+        <div><label>Data</label><input type="date" id="txDate" min="2026-01-01" max="2026-12-31"></div>
+        <div><label>Status</label><select id="txStatus"></select></div>
+        <div><label>Valor</label><input type="text" id="txAmount" placeholder="Ex: 250,00"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Categoria</label><select id="txCategory"></select></div>
+        <div><label>Descrição</label><input type="text" id="txDesc" placeholder="Ex: compra do mês, salário, farmácia"></div>
+      </div>
+      <div><label>Observações</label><textarea id="txNotes" placeholder="Opcional: parcela, vencimento, forma de pagamento, banco, cartão..."></textarea></div>
+      <div class="report-box" id="statusHelp" style="margin-top:12px"></div>
+      <div class="form-row" style="margin-top:12px">
+        <button class="btn btn-primary btn-wide" onclick="saveTransaction()">Salvar lançamento</button>
+        <button class="btn btn-light btn-wide" onclick="clearForm(false)">Limpar formulário</button>
+      </div>
+      <div id="statusLine" class="status-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="calendar-head no-print">
+        <h2 id="calendarTitle">Calendário 2026</h2>
+        <select id="calendarMonth" onchange="renderCalendar()" style="width:170px"></select>
+        <button class="btn btn-light" onclick="clearDayFilter()">Limpar dia</button>
+      </div>
+      <div class="report-box" style="margin-bottom:12px">Clique em um dia para filtrar os lançamentos dessa data. Verde indica entrada; vermelho indica saída.</div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="panel-title"><h2>Lançamentos</h2><span id="resultCount">0 lançamento(s)</span></div>
+    <div class="filters no-print">
+      <div><label>Mês</label><select id="filterMonth" onchange="selectedDayFilter='';renderTransactions()"></select></div>
+      <div><label>Tipo</label><select id="filterType" onchange="renderTransactions()"><option value="all">Todos</option><option value="entrada">Entradas</option><option value="saida">Saídas</option></select></div>
+      <div><label>Status</label><select id="filterStatus" onchange="renderTransactions()"><option value="all">Todos</option><option value="recebido">Recebido</option><option value="a_receber">A receber</option><option value="pago">Pago</option><option value="a_pagar">A pagar</option></select></div>
+      <div><label>Pesquisar</label><input type="text" id="filterSearch" onkeyup="renderTransactions()" placeholder="Buscar por descrição, categoria ou observação"></div>
+      <div><button class="btn btn-light" onclick="document.getElementById('filterSearch').value='';selectedDayFilter='';renderTransactions();renderCalendar();">Limpar</button></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+    <div class="card">
+      <div class="panel-title"><h2>Categorias brasileiras pré-cadastradas</h2><span>Personalizável</span></div>
+      <div class="form-row no-print">
+        <div><label>Nova categoria</label><input type="text" id="catName" placeholder="Ex: Academia, Plano de saúde, Babá"></div>
+        <div><label>Tipo da categoria</label><select id="catType"><option value="saida">Saída / Despesa</option><option value="entrada">Entrada / Recebimento</option></select></div>
+      </div>
+      <button class="btn btn-blue no-print" onclick="addCategory()">Adicionar categoria</button>
+      <h3 style="margin-top:18px">Entradas</h3>
+      <div id="catEntradaList" class="category-list"></div>
+      <h3 style="margin-top:18px">Saídas e despesas</h3>
+      <div id="catSaidaList" class="category-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="panel-title"><h2>Resumo mensal 2026</h2><span>Visão rápida</span></div>
+      <div id="monthlyReport" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <div class="footer">Gestor Financeiro 2026 Brasil — aplicativo local para Windows. Os dados ficam salvos no arquivo JSON dentro da mesma pasta do sistema.</div>
+</div>
+</body>
+</html>
